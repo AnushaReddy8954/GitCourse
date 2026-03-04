@@ -1,0 +1,24 @@
+name: Manual Greeting Workflow
+
+# 1. Defines the manual trigger
+on:
+  workflow_dispatch:
+    inputs:
+      greeting:
+        description: 'Greeting message'
+        required: true
+        default: 'Hello'
+        type: string
+      name:
+        description: 'Who to greet'
+        required: true
+        default: 'World'
+        type: string
+
+jobs:
+  say-hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send greeting
+        # 2. Access inputs using github.event.inputs
+        run: echo "${{ github.event.inputs.greeting }}, ${{ github.event.inputs.name }}!"
